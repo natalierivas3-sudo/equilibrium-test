@@ -916,3 +916,7 @@ img.about-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cov
 @keyframes rs-in { to { opacity: 1; } }
 @keyframes rs-twinkle { from { opacity: calc(var(--rs-star-o) * .35); } to { opacity: var(--rs-star-o); } }
 @keyframes rs-shimmer { from { opacity: .55; } to { opacity: 1; } }
+
+/* Soft, warm basemap so the pins stand out. */
+.osm-tiles { filter: sepia(0.12) saturate(0.9); }
+@media (prefers-color-scheme: dark) { .osm-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.75) grayscale(0.5); } }

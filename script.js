@@ -388,6 +388,21 @@ const WELLNESS_RESOURCES = [
         source: "Official business website"
     },
     {
+        id: "bull-creek",
+        title: "Bull Creek District Park & Greenbelt",
+        category: "outdoors",
+        resourceType: "Community Resource",
+        section: "Movement",
+        description: "Shady creek in Northwest Austin with limestone ledges, shallow spots to wade or swim, and hiking and biking trails along the greenbelt. Free, dogs welcome on leash. Main entrance at 6701 Lakewood Dr; greenbelt access off Old Spicewood Springs Rd. About 15 minutes by car from campus.",
+        url: "https://austinparks.org/?p=36698",
+        linkText: "Plan a visit",
+        tags: ["outdoors", "off campus", "free", "nature", "water", "outdoor movement", "pets", "needs a car"],
+        cost: "Free",
+        hours: "5 AM – 10 PM daily (unless posted)",
+        lastVerified: "2026-12-11",
+        source: "Austin Parks Foundation; City of Austin park directory"
+    },
+    {
         id: "zilker-park",
         title: "Zilker Metropolitan Park",
         category: "outdoors",

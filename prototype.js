@@ -30,9 +30,9 @@
     const SOCIAL = {
         solo: ["thrive-ut", "guided-mindfulness", "insight-timer", "yoga-30days", "beginner-yoga", "at-home-workouts",
             "bob-ross", "worldguessr", "openguessr", "minesweeper-lab", "barton-creek-greenbelt", "austin-trail-map",
-            "austin-eco-counter", "austin-parks", "austin-parks-map", "zilker-park", "harry-ransom-center", "elisabet-ney-museum",
+            "austin-eco-counter", "austin-parks", "austin-parks-map", "zilker-park", "bull-creek", "harry-ransom-center", "elisabet-ney-museum",
             "aac-volunteer", "austin-pets-alive", "austin-meditation-community"],
-        around: ["recreational-sports-center", "gregory-gym", "texercise", "barton-springs-pool", "zilker-park",
+        around: ["recreational-sports-center", "gregory-gym", "texercise", "barton-springs-pool", "zilker-park", "bull-creek",
             "barton-creek-greenbelt", "purrfecto-cat-lounge", "the-art-garage", "blanton-museum", "elisabet-ney-museum",
             "harry-ransom-center", "bennu-coffee", "epoch-coffee", "medici-guadalupe", "flightpath-coffee",
             "codependent-monkeynest", "visit-austin-arts", "rose-shine-yoga", "apl-yoga-meditation", "fitness-in-the-park"],

@@ -42,36 +42,20 @@
         map.on("blur mouseout", () => map.scrollWheelZoom.disable());
 
         // The whole area is drawn from OpenStreetMap data, so the map looks the same everywhere.
-        map.attributionControl.addAttribution('Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors');
+        // One soft basemap everywhere (CARTO Positron, OpenStreetMap data), so there is no visible edge around campus.
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+            maxZoom: 19, subdomains: "abcd", className: "osm-tiles",
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+        }).addTo(map);
 
-        // Campus drawing, in the site's colors.
-        const css = () => {
-            const st = getComputedStyle(document.documentElement);
-            const v = n => st.getPropertyValue(n).trim();
-            return { bg: v("--warm-ivory"), green: v("--sage-light"), greenLine: v("--sage-green"), water: v("--muted-blue-light"),
-                waterLine: v("--muted-blue"), building: v("--white"), buildingLine: v("--charcoal"), path: v("--soft-terracotta"), road: v("--charcoal") };
-        };
+        // Named campus buildings stay as invisible hover targets, so building names still show on hover.
         const canvas = L.canvas({ padding: 0.3 });
-        const layers = {};
-        function drawCampus() {
-            Object.values(layers).forEach(l => map.removeLayer(l));
-            const c = css();
-            const D = CAMPUS_MAP_DATA.layers;
-            const add = (key, style, opts) => { layers[key] = L.geoJSON(D[key], Object.assign({ style, renderer: canvas, interactive: false }, opts || {})).addTo(map); };
-            add("green", { color: c.greenLine, weight: 0.5, opacity: 0.35, fillColor: c.green, fillOpacity: 0.95 });
-            add("water", { color: c.waterLine, weight: 0.8, fillColor: c.water, fillOpacity: 1 });
-            add("roadMinor", { color: c.road, weight: 1.5, opacity: 0.14 });
-            add("road", { color: c.road, weight: 4, opacity: 0.16 });
-            add("path", { color: c.path, weight: 1, opacity: 0.3, dashArray: "1 3" });
-            togglePaths();
-            add("creek", { color: c.waterLine, weight: 2.5, opacity: 0.8 });
-            layers.building = L.geoJSON(D.building, {
-                renderer: canvas,
-                style: f => ({ color: c.buildingLine, weight: 0.6, opacity: 0.35, fillColor: c.building, fillOpacity: f.properties.n ? 0.95 : 0.75 }),
-                onEachFeature: (f, layer) => { if (f.properties.n) layer.bindTooltip(esc(f.properties.n), { sticky: true, direction: "top", className: "bldg-tip" }); }
-            }).addTo(map);
-            Object.values(markers).forEach(m => m.bringToFront && m.bringToFront());
-        }
+        const named = { type: "FeatureCollection", features: CAMPUS_MAP_DATA.layers.building.features.filter(f => f.properties.n) };
+        L.geoJSON(named, {
+            renderer: canvas,
+            style: () => ({ stroke: false, fill: true, fillOpacity: 0 }),
+            onEachFeature: (f, layer) => layer.bindTooltip(esc(f.properties.n), { sticky: true, direction: "top", className: "bldg-tip" })
+        }).addTo(map);
 
         // Pins
         const markers = {};
@@ -106,14 +90,6 @@
         });
 
         // Walkways only show once you zoom in, so the overview stays calm.
-        function togglePaths() {
-            if (!layers.path) return;
-            if (map.getZoom() >= 17) { if (!map.hasLayer(layers.path)) layers.path.addTo(map); }
-            else if (map.hasLayer(layers.path)) map.removeLayer(layers.path);
-        }
-        map.on("zoomend", togglePaths);
-        drawCampus();
-        window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", drawCampus);
 
         // Off-campus spots get directions links instead of pins.
         const offWrap = $("#spotOffMap");

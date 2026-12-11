@@ -42,10 +42,10 @@
         map.on("blur mouseout", () => map.scrollWheelZoom.disable());
 
         // The whole area is drawn from OpenStreetMap data, so the map looks the same everywhere.
-        // One soft basemap everywhere (CARTO Positron, OpenStreetMap data), so there is no visible edge around campus.
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-            maxZoom: 19, subdomains: "abcd", className: "osm-tiles",
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener noreferrer">CARTO</a>'
+        // One soft street map everywhere (OpenStreetMap), so there is no visible edge around campus.
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19, className: "osm-tiles",
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
         }).addTo(map);
 
         // Named campus buildings stay as invisible hover targets, so building names still show on hover.
